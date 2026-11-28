@@ -96,7 +96,7 @@ function mark(status){const x=active();if(!x)return;x.status=status;x.updated=ne
 function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 $('generate').onclick=generate;
 $('start').onclick=()=>{let x=active()||nextPending();if(!x){if(!items.length){generate();x=active()||nextPending();}else{log('ไม่มีรายการที่รอดำเนินการ');return;}}if(x)selectCurrent(x);log('เริ่ม Batch — เปิดหน้า Signup และดำเนินการยืนยันด้วยตนเอง');};
-$('openSignup').onclick=()=>{const x=active();if(!x)return;window.open('https://www.roblox.com/','_blank','noopener');log(`เปิดหน้า Roblox สำหรับ ${x.username}`);};
+$('openSignup').onclick=()=>{const x=active();if(!x)return;window.open('https://www.roblox.com/th/CreateAccount','_blank','noopener');log(`เปิดหน้า Roblox สำหรับ ${x.username}`);};
 $('copyUser').onclick=()=>{const x=active();if(x)copy(x.username);};$('copyPass').onclick=()=>{const x=active();if(x)copy(x.password);};$('copyBoth').onclick=()=>{const x=active();if(x)copy(`${x.username}:${x.password}`);};
 $('markDone').onclick=()=>mark('done');$('markRetry').onclick=()=>mark('retry');$('next').onclick=()=>{const x=nextPending();if(x){selectCurrent(x);log(`เลือกคิวถัดไป: ${x.username}`);}};
 $('search').oninput=render;
